@@ -17,19 +17,6 @@ An app that talks first. It speaks the reminder aloud in Hindi, listens to a sim
 3. "Haan" → the family portal updates instantly. "Nahi" → the app waits 10 minutes and asks again. The microphone stays off during the wait and opens again only when the app asks.
 4. SOS: one big SOS button on the patient screen. Pressing it — or saying "mere ko chakkar aa raha hai" / "meri tabiyat kharab lag rahi hai" — sends an SOS alert to the family portal at once (red alert card + feed entry, with Call 112 and Mark resolved). The family portal shows today's medicines and updates — only when a medicine is confirmed taken.
 
-## v1.9 changes (from v1.8)
-
-- SOS is now one round 3D button (red gradient + layered shadow, sinks when pressed), with no caption underneath. Still red, still one button, still alerts the family portal instantly.
-- No version badge anywhere — the header shows only the name "Dawai Bolti Hai".
-- Medisafe-style palette: light grey canvas (#EDF0F3), white cards, one clinical blue (#1686C4), green only for "taken", red only for SOS/emergency.
-- Decluttered: removed the subtitle, "Check voice", eyebrow/lead lines, the voice-type label, the "Demo" label, the "Updates" label and the empty-feed box. What remains is the medicine, the answer buttons, the SOS circle, and the family updates.
-
-## v1.8 changes (from v1.6 — v1.6 submitted version untouched)
-
-- Greeting removed everywhere: no name in any spoken line or on-screen text. First question is now "Namaste. Kya aapne BP ki dawa le li hai?" (with whichever medicine is due).
-- SOS button on the patient screen + voice SOS ("chakkar aa raha hai", "tabiyat kharab hai") → instant alert on the family portal, with Call 112 and Mark resolved / Cancel SOS.
-- Palette unified: one deep teal accent for all medicine dots, progress and feed marks; red reserved for SOS/emergency only.
-
 ## Features
 
 - Natural Hindi voice (Kokoro-82M, `hf_beta`) — speaks sentence by sentence, like a person, not a robot. Falls back to the device Hindi voice while the AI voice is still loading.
