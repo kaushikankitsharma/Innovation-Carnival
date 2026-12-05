@@ -1,0 +1,172 @@
+/* Dawai Bolti Hai v1.9 – minimal, professional.
+   Palette inspired by Medisafe: light grey canvas #EDF0F3, white cards,
+   one clinical blue #1686C4, green only for "taken". Red is reserved
+   for SOS / emergency only – nothing else shouts.
+   SOS is one round 3D button: red gradient + layered shadow, no caption.
+   No version badge anywhere – only the name "Dawai Bolti Hai".
+   Type: system font (San Francisco on Mac) – no webfont to download.
+   Layout: one clear column, generous air, one primary action at a time. */
+:root {
+  --ink: #1c2733;
+  --muted: #66788a;
+  --faint: #98a6b3;
+  --bg: #edf0f3;
+  --card: #ffffff;
+  --line: #dde3e8;
+  --soft: #e3e8ec;
+  --accent: #1686c4;
+  --accent-soft: #e5f2fa;
+  --green: #2e7d32;
+  --amber: #8a6414;
+  --red: #d92d20;
+  --red-soft: #fdecea;
+  --red-ink: #9a1c12;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .1s ease; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Shell + header */
+.app-shell { width: min(520px, 100%); margin: auto; padding: 36px 22px 48px; }
+.site-header { margin-bottom: 8px; }
+.brand-row { display: flex; align-items: center; gap: 10px; }
+.mark { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 18px; }
+.mark i { display: block; width: 3px; border-radius: 2px; background: var(--accent); }
+.mark i:nth-child(1) { height: 8px; }
+.mark i:nth-child(2) { height: 16px; }
+.mark i:nth-child(3) { height: 10px; }
+.brand { font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
+
+/* Segmented tabs – quiet, one control */
+.tabs { display: flex; background: var(--soft); border-radius: 999px; padding: 4px; margin: 18px 0 32px; }
+.tab { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 9px 10px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.tab.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+
+/* Type */
+h1 { font-size: 36px; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 10px; font-weight: 750; }
+h2 { font-size: 24px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 700; }
+p { line-height: 1.55; }
+.med-meta { color: var(--muted); font-size: 15px; margin: 0 0 28px; display: flex; align-items: center; }
+
+/* Voice pill – the only status on screen. */
+.voice-pill {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 14px; font-weight: 600;
+}
+.dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; background: var(--faint); margin-right: 8px; vertical-align: 1px; }
+.speaking .dot { background: var(--accent); }
+.listening .dot { background: var(--accent); animation: pulse 1.1s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+
+/* "Heard" line – small, no box, just proof the app understood. */
+.heard { font-size: 13px; color: var(--muted); margin: 0 0 24px; }
+
+/* Buttons */
+.start {
+  width: 100%; border: 0; border-radius: 14px; background: var(--accent); color: #fff;
+  padding: 17px; font-size: 17px; font-weight: 700; margin-top: 4px;
+  box-shadow: 0 6px 16px rgba(22, 134, 196, .25);
+}
+.start:active { transform: translateY(1px); }
+.text-btn {
+  border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 650;
+  padding: 6px 2px;
+}
+.text-btn:hover { text-decoration: underline; }
+.outline {
+  border: 1px solid var(--accent); color: var(--accent); background: var(--card);
+  border-radius: 12px; padding: 12px 16px; font-weight: 650;
+}
+.row-sep { color: var(--faint); margin: 0 6px; }
+
+/* Answer – one primary action full-width, two quiet ones below it */
+.action-row { display: flex; align-items: center; margin: 4px 0 16px; }
+.answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 8px; }
+.answer-grid button {
+  min-height: 56px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--card); font-weight: 700; font-size: 16px; color: var(--ink);
+}
+.answer-grid button:hover { border-color: var(--accent); }
+.answer-grid button:active { transform: scale(.98); }
+.answer-grid .taken {
+  grid-column: 1 / -1; min-height: 60px;
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 16px 0; }
+.medicine-row { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin: 12px 0; }
+.medicine-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.medicine-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 9px; vertical-align: 1px; background: var(--accent); }
+.med-details { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.status { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.taken-text { color: var(--green); }
+.waiting-text { color: var(--amber); }
+.pending { color: var(--muted); }
+
+/* Wait card – the one strong colour block in the app */
+.wait-card { background: var(--accent); color: #fff; text-align: center; border-radius: 20px; padding: 26px 18px; margin: 24px 0; }
+.wait-label { font-size: 13px; font-weight: 600; opacity: .85; }
+.wait-time { font-size: 52px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.wait-sub { font-size: 14px; opacity: .85; }
+
+/* Done + emergency */
+.done { background: var(--accent-soft); padding: 28px 22px; border-radius: 20px; text-align: center; margin: 8px 0 16px; }
+.done h2 { margin-bottom: 6px; }
+.emergency { background: var(--red-soft); padding: 22px; border-radius: 18px; color: var(--red-ink); margin: 8px 0 16px; }
+.emergency p { margin: 8px 0 14px; }
+.emergency .outline { border-color: var(--red-ink); color: var(--red-ink); background: transparent; }
+
+/* SOS – one round 3D button. Red gradient + layered shadow so it reads
+   as a raised circle; pressing it sinks it. No caption underneath –
+   everybody knows what SOS means. */
+.sos-wrap { display: flex; justify-content: center; margin: 28px 0 8px; }
+.sos-circle {
+  width: 132px; height: 132px; border-radius: 50%; border: 0;
+  background: radial-gradient(circle at 32% 28%, #f97066 0%, #e5484d 38%, #d92d20 62%, #b42318 100%);
+  color: #fff; font-size: 30px; font-weight: 800; letter-spacing: .04em;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 14px 28px rgba(217, 45, 32, .35), 0 3px 8px rgba(180, 35, 24, .30),
+    inset 0 2px 4px rgba(255, 255, 255, .45), inset 0 -8px 14px rgba(0, 0, 0, .22);
+}
+.sos-circle:active {
+  transform: translateY(4px);
+  box-shadow: 0 6px 14px rgba(217, 45, 32, .30), 0 1px 4px rgba(180, 35, 24, .25),
+    inset 0 2px 4px rgba(255, 255, 255, .4), inset 0 -6px 12px rgba(0, 0, 0, .22);
+}
+.sos-actions { display: flex; gap: 8px; margin-top: 14px; }
+.sos-actions .outline { flex: 1; }
+.sos-alert { margin: 0 0 16px; }
+.banner { border-radius: 14px; padding: 14px 16px; background: var(--red-soft); color: var(--red-ink); font-size: 14px; margin: 0 0 20px; }
+
+/* Demo row – quiet, at the bottom, separated by a hairline */
+.demo { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: center; flex-wrap: wrap; }
+.demo .text-btn { font-size: 13px; }
+
+/* Family */
+.summary { font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
+.progress { height: 6px; background: var(--soft); border-radius: 999px; margin-top: 14px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.counts { display: flex; gap: 16px; color: var(--muted); font-size: 13px; margin-top: 10px; }
+.feed-row { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 10px 0; font-size: 15px; }
+.feed-time { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+footer { text-align: center; color: var(--faint); font-size: 12px; margin: 48px 0 0; }
+
+@media (max-width: 400px) {
+  h1 { font-size: 30px; }
+  .answer-grid button { font-size: 14px; }
+  .wait-time { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listening .dot { animation: none; }
+}

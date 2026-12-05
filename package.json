@@ -1,0 +1,10 @@
+{
+  "name": "dawai-bolti-hai",
+  "version": "1.9.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 3000",
+    "build": "rm -rf dist && mkdir dist && cp index.html app.css app.js ai-listener.js nlu.js dist/",
+    "test": "node --check app.js && node --check ai-listener.js && node --check nlu.js && node --test test/nlu.test.js"
+  }
+}

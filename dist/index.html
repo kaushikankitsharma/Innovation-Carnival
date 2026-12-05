@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dawai Bolti Hai</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <div class="brand-row"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><a class="brand" href="#">Dawai Bolti Hai</a></div>
+        <nav class="tabs" aria-label="Sections"><button class="tab active" data-view="patient">Patient</button><button class="tab" data-view="family">Family</button></nav>
+      </header>
+      <section id="patientView"></section>
+      <section id="familyView" hidden></section>
+      <footer>Does not replace a doctor. In an emergency, call 112.</footer>
+    </main>
+    <script src="nlu.js"></script>
+    <script src="ai-listener.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
